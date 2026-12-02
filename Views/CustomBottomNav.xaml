@@ -6,9 +6,9 @@
     HeightRequest="108"
     BackgroundColor="Transparent">
 
-    <Grid HeightRequest="108" IsClippedToBounds="False">
+    <Grid HeightRequest="108"
+          IsClippedToBounds="False">
 
-        <!-- Bord supérieur ondulé inspiré du footer de la maquette -->
         <Path Aspect="Fill"
               Fill="#073075"
               Stroke="#DDB153"
@@ -21,106 +21,177 @@
               ColumnSpacing="0"
               Padding="8,0,8,3">
 
-            <!-- القرآن (à droite) -->
-            <Border x:Name="TabQuran" Grid.Column="0"
-                    BackgroundColor="Transparent" StrokeThickness="0"
-                    Margin="0,27,0,0" Padding="0,5">
+            <!-- القرآن -->
+            <Border x:Name="TabQuran"
+                    Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    Margin="0,27,0,0"
+                    Padding="0,5">
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnQuranTapped" />
+                    <TapGestureRecognizer Tapped="OnQuranTapped"/>
                 </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="3"
-                                     HorizontalOptions="Center"
-                                     VerticalOptions="Center">
-                    <Image x:Name="IconQuran" Source="ui_footer_quran_white.png"
-                           WidthRequest="28" HeightRequest="28" />
-                    <Label x:Name="TextQuran" Text="القرآن"
-                           TextColor="White" FontSize="11"
-                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Image x:Name="IconQuran"
+                           Source="ui_footer_quran_white.png"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           Aspect="AspectFit"/>
+
+                    <Label x:Name="TextQuran"
+                           Text="القرآن"
+                           TextColor="White"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </Border>
 
             <!-- الأدعية -->
-            <Border x:Name="TabDua" Grid.Column="1"
-                    BackgroundColor="Transparent" StrokeThickness="0"
-                    Margin="0,27,0,0" Padding="0,5">
+            <Border x:Name="TabDua"
+                    Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    Margin="0,27,0,0"
+                    Padding="0,5">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnDuaTapped" />
+                    <TapGestureRecognizer Tapped="OnDuaTapped"/>
                 </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="3"
-                                     HorizontalOptions="Center"
-                                     VerticalOptions="Center">
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
                     <Image x:Name="IconDua"
                            Source="ui_footer_dua_white.png"
-                           WidthRequest="28"
-                           HeightRequest="28"
+                           WidthRequest="50"
+                           HeightRequest="50"
                            Aspect="AspectFit"
-                           HorizontalOptions="Center" />
-                    <Label x:Name="TextDua" Text="الأدعية"
-                       TextColor="White" FontSize="11"
-                       FontAttributes="Bold" HorizontalTextAlignment="Center" />    
+                           IsVisible="True"/>
+
+                    <Label x:Name="TextDua"
+                           Text="الأدعية"
+                           TextColor="White"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </Border>
 
-            <!-- الرئيسية : onglet central surélevé -->
-            <Border x:Name="TabHome" Grid.Column="2"
+            <!-- الرئيسية -->
+            <Border x:Name="TabHome"
+                    Grid.Column="2"
                     HeightRequest="104"
                     VerticalOptions="End"
                     BackgroundColor="#0B398B"
                     Stroke="#DFB354"
                     StrokeThickness="2.2"
                     Padding="4,9,4,7">
+
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="27,27,19,19" />
+                    <RoundRectangle CornerRadius="27,27,19,19"/>
                 </Border.StrokeShape>
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnHomeTapped" />
+                    <TapGestureRecognizer Tapped="OnHomeTapped"/>
                 </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="4"
-                                     HorizontalOptions="Center"
-                                     VerticalOptions="Center">
-                    <Image x:Name="IconHome" Source="ui_footer_home_gold.png"
-                           WidthRequest="32" HeightRequest="32" />
-                    <Label x:Name="TextHome" Text="الرئيسية"
-                           TextColor="#FFDC76" FontSize="12"
-                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Image x:Name="IconHome"
+                           Source="ui_footer_home_gold.png"
+                           WidthRequest="32"
+                           HeightRequest="32"
+                           Aspect="AspectFit"/>
+
+                    <Label x:Name="TextHome"
+                           Text="الرئيسية"
+                           TextColor="#FFDC76"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </Border>
 
             <!-- المفضلة -->
-            <Border x:Name="TabFavorites" Grid.Column="3"
-                    BackgroundColor="Transparent" StrokeThickness="0"
-                    Margin="0,27,0,0" Padding="0,5">
+            <Border x:Name="TabFavorites"
+                    Grid.Column="3"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    Margin="0,27,0,0"
+                    Padding="0,5">
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnFavoritesTapped" />
+                    <TapGestureRecognizer Tapped="OnFavoritesTapped"/>
                 </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="3"
-                                     HorizontalOptions="Center"
-                                     VerticalOptions="Center">
-                    <Image x:Name="IconFavorites" Source="ui_footer_bookmark_white.png"
-                           WidthRequest="27" HeightRequest="27" />
-                    <Label x:Name="TextFavorites" Text="المفضلة"
-                           TextColor="White" FontSize="11"
-                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Image x:Name="IconFavorites"
+                           Source="ui_footer_bookmark_white.png"
+                           WidthRequest="27"
+                           HeightRequest="27"
+                           Aspect="AspectFit"/>
+
+                    <Label x:Name="TextFavorites"
+                           Text="المفضلة"
+                           TextColor="White"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </Border>
 
-            <!-- الإعدادات (à gauche) -->
-            <Border x:Name="TabSettings" Grid.Column="4"
-                    BackgroundColor="Transparent" StrokeThickness="0"
-                    Margin="0,27,0,0" Padding="0,5">
+            <!-- الإعدادات -->
+            <Border x:Name="TabSettings"
+                    Grid.Column="4"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    Margin="0,27,0,0"
+                    Padding="0,5">
+
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSettingsTapped" />
+                    <TapGestureRecognizer Tapped="OnSettingsTapped"/>
                 </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="3"
-                                     HorizontalOptions="Center"
-                                     VerticalOptions="Center">
-                    <Image x:Name="IconSettings" Source="ui_footer_settings_white.png"
-                           WidthRequest="27" HeightRequest="27" />
-                    <Label x:Name="TextSettings" Text="الإعدادات"
-                           TextColor="White" FontSize="11"
-                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Image x:Name="IconSettings"
+                           Source="ui_footer_settings_white.png"
+                           WidthRequest="27"
+                           HeightRequest="27"
+                           Aspect="AspectFit"/>
+
+                    <Label x:Name="TextSettings"
+                           Text="الإعدادات"
+                           TextColor="White"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
                 </VerticalStackLayout>
             </Border>
+
         </Grid>
     </Grid>
 </ContentView>
